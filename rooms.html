@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Rooms</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:#f5f7fa;
+}
+
+/* HEADER */
+header{
+    background:#2a5298;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+/* GRID */
+.container{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+    padding:30px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* IMAGE */
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+/* CONTENT */
+.card-body{
+    padding:15px;
+}
+
+.card-body h3{
+    margin:0;
+}
+
+.price{
+    color:#2a5298;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+/* BUTTONS */
+.btn{
+    display:inline-block;
+    padding:8px 12px;
+    margin-top:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.book{
+    background:#0071c2;
+    color:white;
+}
+
+.view{
+    background:#ddd;
+}
+
+.btn:hover{
+    opacity:0.9;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Our Rooms</h1>
+    <p>Choose your perfect stay</p>
+</header>
+
+<div class="container" id="rooms"></div>
+
+<script>
+
+// 🏨 ROOMS DATA
+let rooms = [
+    {
+        name: "Deluxe Room",
+        price: 1350,
+        image: "images/room1.jpeg",
+        desc: "Comfortable room with modern amenities"
+    },
+    {
+        name: "Mountain View Room",
+        price: 1350,
+        image: "images/room2.jpeg",
+        desc: "Beautiful mountain view with balcony"
+    },
+    {
+        name: "Family Room",
+        price: 1350,
+        image: "images/room3.jpeg",
+        desc: "Spacious room perfect for families"
+    }
+];
+
+// 🎯 DISPLAY ROOMS
+let output = "";
+
+rooms.forEach(room => {
+    output += `
+    <div class="card">
+        <img src="${room.image}" alt="${room.name}">
+        
+        <div class="card-body">
+            <h3>${room.name}</h3>
+            <p>${room.desc}</p>
+            <div class="price">₹${room.price} / person</div>
+
+            <button class="btn book"
+                onclick="bookRoom('${room.name}', ${room.price})">
+                Book Now
+            </button>
+
+            <button class="btn view"
+                onclick="viewDetails('${room.name}', '${room.desc}')">
+                View Details
+            </button>
+        </div>
+    </div>
+    `;
+});
+
+document.getElementById("rooms").innerHTML = output;
+
+
+// 🧾 BOOK FUNCTION
+function bookRoom(name, price){
+    localStorage.setItem("room", name);
+    localStorage.setItem("price", price);
+    window.location.href = "booking.html";
+}
+
+
+// 👁️ VIEW DETAILS (POPUP)
+function viewDetails(name, desc){
+    alert(name + "\\n\\n" + desc);
+}
+
+</script>
+
+</body>
+</html>

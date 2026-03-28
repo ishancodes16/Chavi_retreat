@@ -1,0 +1,39 @@
+<h1>All Bookings</h1>
+
+<div id="data"></div>
+
+<script>
+
+fetch("http://localhost:3000/bookings")
+.then(res => res.json())
+.then(bookings => {
+
+    let output = "";
+
+    bookings.forEach(b => {
+        output += `
+            <div style="border:1px solid #000; margin:10px; padding:10px;">
+                <h3>${b.room}</h3>
+                <p>Check-in: ${b.checkin}</p>
+                <p>Check-out: ${b.checkout}</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("data").innerHTML = output;
+
+});
+
+function deleteBooking(id){
+
+    fetch(`http://localhost:3000/booking/${id}`, {
+        method: "DELETE"
+    })
+    .then(res => res.json())
+    .then(() => {
+        alert("Booking cancelled");
+        location.reload();
+    });
+}
+</script>
+

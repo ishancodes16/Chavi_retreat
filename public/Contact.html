@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+    background:#2a5298;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+/* CONTAINER */
+.container{
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#2a5298;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e3c72;
+}
+
+/* CONTACT INFO */
+.info{
+    margin-top:20px;
+    line-height:1.8;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Contact Us</h1>
+</header>
+
+<div class="container">
+
+    <h2>Get in Touch</h2>
+
+    <!-- CONTACT FORM -->
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="email" id="email" placeholder="Your Email">
+    <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+
+    <button onclick="sendMessage()">Send Message</button>
+
+    <!-- CONTACT INFO -->
+    <div class="info">
+        <h3>📍 Chavi Retreat Homestay</h3>
+        <p>Pedong, Kalimpong, West Bengal</p>
+
+        <p>📞 Phone: +91 7890327603</p>
+        <p>📧 Email: chaviretreat@gmail.com</p>
+    </div>
+
+</div>
+
+<script>
+
+function sendMessage(){}
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    if(name === "" || email === "" || message === ""){
+        alert("❌ Please fill all fields");
+        return;
+    }
+
+    fetch("http://localhost:3000/contact", {
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify({ name, email, message })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.success){
+            alert("✅ Message sent successfully!");
+
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("message").value = "";
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

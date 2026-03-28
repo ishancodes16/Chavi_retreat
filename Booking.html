@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Book Your Stay</h1>
+
+<form id="bookingForm">
+
+<!-- NAME -->
+<input type="text" placeholder="Your Name" required>
+
+<!-- CHECK-IN -->
+<input type="date" id="checkin" required>
+
+<!-- CHECK-OUT -->
+<input type="date" id="checkout" required>
+
+<!-- GUESTS -->
+<input type="number" id="guests" placeholder="Guests" required>
+
+<button type="submit">Proceed to Payment</button>
+
+</form>
+
+<h2 id="price"></h2>
+
+
+<h2 id="roomName"></h2>
+<h3 id="roomPrice"></h3>
+
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking</title>
+
+<style>
+body{
+    font-family: Arial;
+    padding:20px;
+}
+
+input{
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    width:250px;
+}
+
+button{
+    padding:10px 20px;
+    background:#0071c2;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#total{
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Your Booking Details</h1>
+
+<h2 id="roomName"></h2>
+<h3 id="roomPrice"></h3>
+
+<input type="text" placeholder="Your Name">
+<input type="text" placeholder="Phone Number">
+
+<input type="number" id="guests" placeholder="Guests" oninput="updateBooking()">
+
+<label>Check-in</label>
+<input type="date" id="checkin" onchange="updateBooking()">
+
+<label>Check-out</label>
+<input type="date" id="checkout" onchange="updateBooking()">
+
+<h3 id="total"></h3>
+
+<hr>
+
+<h2>Complete Your Payment</h2>
+
+<p><b>Pay 30% advance to confirm booking</b></p>
+
+<!-- UPI QR IMAGE -->
+<img src="images/upi-qr.jpeg" alt="UPI QR" width="250">
+
+<br><br>
+
+<!-- UPI ID -->
+<p><b>UPI ID:</b> 6291327603@kotak811</p>
+
+<p>After payment, click below and send screenshot 👇</p>
+
+
+
+<!-- WHATSAPP BUTTON -->
+<a id="whatsappBtn" target="_blank">
+    <button>Send Payment Screenshot on WhatsApp</button>
+</a>
+
+<br><br>
+
+<button onclick="saveBooking()">Confirm Booking</button>
+
+<script>
+
+// LOAD ROOM DATA
+let room = localStorage.getItem("room");
+let price = localStorage.getItem("price");
+
+document.getElementById("roomName").innerText = room;
+document.getElementById("roomPrice").innerText = "₹" + price + " per person";
+
+// PREVENT PAST DATES
+let today = new Date().toISOString().split("T")[0];
+document.getElementById("checkin").setAttribute("min", today);
+document.getElementById("checkout").setAttribute("min", today);
+
+// UPDATE BOOKING (AUTO SYSTEM)
+function updateBooking(){
+
+    let guests = document.getElementById("guests").value;
+    let checkin = document.getElementById("checkin").value;
+    let checkout = document.getElementById("checkout").value;
+
+    let days = 1;
+
+    if(checkin && checkout){
+        let d1 = new Date(checkin);
+        let d2 = new Date(checkout);
+        let diff = (d2 - d1) / (1000 * 60 * 60 * 24);
+        if(diff > 0) days = diff;
+    }
+
+    let total = guests * price * days;
+    let advance = total * 0.3;
+
+    document.getElementById("total").innerText =
+    `Total: ₹${total} | Advance: ₹${advance}`;
+
+    // WHATSAPP MESSAGE
+    let message = `Hello, I want to confirm my booking:
+
+Room: ${room}
+Guests: ${guests}
+Check-in: ${checkin}
+Check-out: ${checkout}
+Nights: ${days}
+
+Total: ₹${total}
+Advance Paid: ₹${advance}
+
+I have completed the payment. Sharing screenshot here.`;
+
+    let phone = "+91 7890327603"; // 👉 PUT YOUR NUMBER
+
+    let url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+    document.getElementById("whatsappBtn").href = url;
+}
+
+// CHECK AVAILABILITY
+function isAvailable(checkin, checkout){
+
+    let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    for(let i=0; i<bookings.length; i++){
+
+        let b = bookings[i];
+
+        if(
+            (checkin >= b.checkin && checkin < b.checkout) ||
+            (checkout > b.checkin && checkout <= b.checkout)
+        ){
+            return false;
+        }
+    }
+
+    return true;
+}
+
+// SAVE BOOKING
+function saveBooking(){
+
+    let checkin = document.getElementById("checkin").value;
+    let checkout = document.getElementById("checkout").value;
+
+    fetch("http://localhost:3000/book", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            room: room,
+            checkin: checkin,
+            checkout: checkout
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if(!data.success){
+            alert("❌ Dates not available");
+        } else {
+            alert("✅ Booking Confirmed!");
+        }
+<p style="color:green;"><b>✔ Booking confirmed only after payment verification</b></p>
+    });
+}
+
+
+</script>
+
+</body>
+</html>

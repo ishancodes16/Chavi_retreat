@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search - CHAVI RETREAT</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== SEARCH BAR ===== -->
+<div class="search-bar">
+    <input type="text" placeholder="Location">
+    <input type="date">
+    <input type="date">
+    <input type="number" id="guests" placeholder="Guests">
+    <button onclick="searchRooms()">Search</button>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <h3>Filters</h3>
+        <p>Room Type</p>
+        <label><input type="checkbox" value="cottage"> Cottage</label><br>
+        <label><input type="checkbox" value="family"> Family</label>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results">
+
+        <!-- COTTAGE -->
+        <div class="card" data-price="1350" data-type="cottage">
+            <img src="images/cottage.jpeg">
+
+            <div class="card-info">
+                <h2>Cottage Room</h2>
+                <p>Pedong • Mountain View</p>
+
+                <p class="rating">⭐ 4.5 Excellent</p>
+                
+                
+
+                <div class="price">₹1350</div>
+
+                <button onclick="bookNow('Cottage',1350)">Check Availability</button>
+            </div>
+        </div>
+
+        <!-- FAMILY -->
+        <div class="card" data-price="1350" data-type="family">
+            <img src="images/family.jpeg">
+
+            <div class="card-info">
+                <h2>Family Room</h2>
+                <p>Pedong • Mountain View</p>
+
+                <p class="rating">⭐ 4.6 Excellent</p>
+               
+
+                <div class="price">₹1350</div>
+
+                <button onclick="bookNow('Family',1350)">Check Availability</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+
+</body>
+</html>
